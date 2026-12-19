@@ -87,6 +87,23 @@
   .note b { color: var(--ink); }
   footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--muted); }
 
+  /* Site bar: the same top bar as venluxlighting.com (always dark), back to the home page. Screen only. */
+  @media screen { body { margin: 0; } }
+  .site-bar {
+    margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    background: #0b0e13; border-bottom: 1px solid #242a35;
+  }
+  .site-bar .wrap { max-width: 1120px; margin: 0 auto; padding: 14px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+  .site-bar .lockup { display: flex; align-items: center; gap: 10px; font: 600 22px/1 var(--font-display); letter-spacing: -0.01em; color: #e8eaee; text-decoration: none; }
+  .site-bar .lockup svg { width: 28px; height: 28px; }
+  .site-bar .lockup b { color: #f2b33d; font-weight: 600; }
+  .site-bar nav { display: flex; gap: 4px; font-size: 14px; flex-wrap: wrap; }
+  .site-bar nav a { color: #9aa1ad; text-decoration: none; padding: 8px 12px; border-radius: 8px; white-space: nowrap; }
+  .site-bar nav a:hover, .site-bar nav a:focus-visible { color: #e8eaee; background: #12161d; outline: none; }
+  .site-bar nav a[aria-current="page"] { color: #f2b33d; background: rgba(242, 179, 61, 0.14); }
+  .site-bar a:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+  @media (max-width: 600px) { .site-bar nav a.wide { display: none; } }
+
   .print-only { display: none; }
   /* Preview: shown while the guide is shared for feedback; remove with the noindex tag at launch. */
   .preview { margin: 0 0 24px; padding: 8px 12px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); font-size: 13px; font-weight: 600; }
@@ -129,6 +146,21 @@
 </style>
 </head>
 <body>
+
+<header class="site-bar screen-only">
+  <div class="wrap">
+    <a class="lockup" href="/" aria-label="Venlux home">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><polygon fill="#f2b33d" points="60,100 16,24 36,18"/><polygon fill="#f2b33d" points="60,100 84,18 104,24"/><circle fill="#f2b33d" cx="60" cy="102" r="7"/></svg>
+      <span>ven<b>lux</b></span>
+    </a>
+    <nav aria-label="Site">
+      <a href="/">Home</a>
+      <a class="wide" href="/#/integrators">For integrators</a>
+      <a href="./" aria-current="page">Installer guide</a>
+      <a href="/#/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
 <div class="page">
   <nav class="index" aria-label="Sections">
